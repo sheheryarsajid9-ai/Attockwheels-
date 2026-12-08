@@ -1,0 +1,1549 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AttockWheels | Buy & Sell Cars in Attock, Kamra, Hazro & Hassan Abdal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#162542',
+                            900: '#0F172A',
+                            950: '#090E1A',
+                        },
+                        emerald: {
+                            500: '#10B981',
+                            600: '#059669',
+                            700: '#047857',
+                        },
+                        crimson: {
+                            500: '#EF4444',
+                            600: '#DC2626',
+                            700: '#B91C1C',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-emerald-600 selection:text-white">
+
+    <!-- Top Utility Bar -->
+    <div class="bg-navy-950 text-slate-300 text-xs py-2 border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap justify-between items-center gap-2">
+            <div class="flex items-center space-x-4">
+                <span class="flex items-center gap-1.5 text-emerald-400 font-medium">
+                    <i class="fa-solid fa-location-dot"></i> Serving All Attock District
+                </span>
+                <span class="hidden sm:inline text-slate-500">|</span>
+                <span class="hidden sm:inline">Cantt • Kamra • Hazro • Hassan Abdal • Fateh Jang • Pindigheb • Jand</span>
+            </div>
+            <div class="flex items-center space-x-4">
+                <button onclick="openValuationModal()" class="hover:text-white transition flex items-center gap-1">
+                    <i class="fa-solid fa-calculator text-emerald-400"></i> PKR Car Calculator
+                </button>
+                <span class="text-slate-600">|</span>
+                <span class="text-slate-400"><i class="fa-solid fa-shield-halved text-emerald-500 mr-1"></i>Verified Local Sellers</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Navigation Header -->
+    <header class="bg-navy-900 text-white sticky top-0 z-40 shadow-lg border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 md:h-20">
+                <!-- Brand Logo -->
+                <a href="#" onclick="resetAllFilters()" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 md:w-11 md:h-11 rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-700 flex items-center justify-center shadow-md group-hover:scale-105 transition">
+                        <i class="fa-solid fa-car-side text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-1">
+                            <span class="text-xl md:text-2xl font-extrabold tracking-tight text-white">Attock<span class="text-emerald-400">Wheels</span></span>
+                            <span class="text-[10px] font-bold uppercase tracking-wider bg-crimson-600 text-white px-1.5 py-0.5 rounded ml-1">PK</span>
+                        </div>
+                        <p class="text-[11px] text-slate-400 -mt-1 hidden sm:block">Attock's Trusted Auto Marketplace</p>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden lg:flex items-center space-x-7 text-sm font-medium">
+                    <a href="#listings-section" onclick="filterByCategory('all')" class="text-white hover:text-emerald-400 transition py-2 border-b-2 border-emerald-500">Used Cars</a>
+                    <a href="#listings-section" onclick="filterByCategory('new')" class="text-slate-300 hover:text-emerald-400 transition py-2">Zero Meter / New</a>
+                    <button onclick="openPostAdModal()" class="text-slate-300 hover:text-emerald-400 transition py-2">Sell Your Car</button>
+                    <a href="#local-hub" class="text-slate-300 hover:text-emerald-400 transition py-2">Attock Dealers</a>
+                    <a href="#calculator-section" class="text-slate-300 hover:text-emerald-400 transition py-2">Installment Planner</a>
+                </nav>
+
+                <!-- CTA & Mobile Toggle -->
+                <div class="flex items-center gap-3">
+                    <button onclick="openPostAdModal()" class="bg-crimson-600 hover:bg-crimson-700 active:scale-95 text-white font-semibold text-sm px-4 py-2.5 md:px-5 md:py-2.5 rounded-xl shadow-lg shadow-crimson-600/25 transition flex items-center gap-2">
+                        <i class="fa-solid fa-plus-circle"></i>
+                        <span>Post an Ad</span>
+                        <span class="hidden sm:inline text-[11px] bg-crimson-800 px-1.5 py-0.5 rounded font-normal">FREE</span>
+                    </button>
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-xl bg-navy-800 text-slate-300 hover:text-white focus:outline-none" aria-label="Toggle Menu">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Drawer -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-navy-800 border-t border-slate-700 px-4 pt-3 pb-5 space-y-2">
+            <a href="#listings-section" onclick="filterByCategory('all'); toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-white font-medium bg-navy-900/60">Used Cars in Attock</a>
+            <a href="#listings-section" onclick="filterByCategory('new'); toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-slate-300 hover:bg-navy-900/40">New / Zero Meter Cars</a>
+            <button onclick="openPostAdModal(); toggleMobileMenu()" class="w-full text-left px-3 py-2.5 rounded-lg text-emerald-400 font-semibold hover:bg-navy-900/40">Sell Your Car (Post Free Ad)</button>
+            <a href="#local-hub" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-slate-300 hover:bg-navy-900/40">Local Showrooms & Bazaars</a>
+            <a href="#calculator-section" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-slate-300 hover:bg-navy-900/40">PKR Valuation & Installments</a>
+        </div>
+    </header>
+
+    <!-- Hero Section with Attock Search & Filters -->
+    <section class="relative bg-gradient-to-br from-navy-950 via-navy-900 to-navy-800 text-white pt-10 pb-14 md:pt-14 md:pb-20 overflow-hidden">
+        <!-- Decorative Background Pattern -->
+        <div class="absolute inset-0 opacity-10 pointer-events-none">
+            <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-emerald-500 blur-3xl"></div>
+            <div class="absolute bottom-0 left-10 w-72 h-72 rounded-full bg-crimson-600 blur-3xl"></div>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-8 md:mb-10">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-semibold mb-4">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    Over 450+ Active Cars Across Attock District
+                </div>
+                <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight leading-tight mb-4">
+                    Find Your Next Car Right Here in <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-300">Attock</span>
+                </h1>
+                <p class="text-slate-300 text-sm sm:text-base md:text-lg">
+                    Buy and sell verified used & new cars directly from families, PAC Kamra officers, and trusted showrooms across Attock Cantt, Hazro, Hassan Abdal & Fateh Jang.
+                </p>
+            </div>
+
+            <!-- Main Search Box -->
+            <div class="bg-white rounded-2xl p-3 sm:p-4 md:p-5 shadow-2xl max-w-5xl mx-auto text-slate-800">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+                    <!-- Car Make / Model Input -->
+                    <div class="md:col-span-5 relative">
+                        <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1 ml-1">Car Make or Model</label>
+                        <div class="relative">
+                            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                            <input type="text" id="hero-search-input" onkeyup="applyAllFilters()" placeholder="e.g. Corolla GLi, Civic, Alto VXR, Mehran..." class="w-full pl-10 pr-4 py-3 bg-slate-100 hover:bg-slate-200/70 focus:bg-white border border-slate-200 focus:border-emerald-500 rounded-xl text-sm font-medium focus:outline-none transition">
+                        </div>
+                    </div>
+
+                    <!-- Attock Area / Tehsil Select -->
+                    <div class="md:col-span-4">
+                        <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1 ml-1">Attock Area / Tehsil</label>
+                        <div class="relative">
+                            <i class="fa-solid fa-location-dot absolute left-3.5 top-1/2 -translate-y-1/2 text-emerald-600"></i>
+                            <select id="hero-area-select" onchange="syncAreaFilter(this.value)" class="w-full pl-10 pr-8 py-3 bg-slate-100 hover:bg-slate-200/70 focus:bg-white border border-slate-200 focus:border-emerald-500 rounded-xl text-sm font-medium appearance-none focus:outline-none transition cursor-pointer">
+                                <option value="All">All Attock District</option>
+                                <option value="Attock Cantt">Attock Cantt</option>
+                                <option value="Attock City">Attock City (Civil Bazar / Fawara Chowk)</option>
+                                <option value="Kamra">Kamra (PAC / GT Road)</option>
+                                <option value="Hazro">Hazro (Chhachh)</option>
+                                <option value="Hassan Abdal">Hassan Abdal</option>
+                                <option value="Fateh Jang">Fateh Jang</option>
+                                <option value="Pindigheb">Pindigheb</option>
+                                <option value="Jand">Jand</option>
+                            </select>
+                            <i class="fa-solid fa-chevron-down absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none"></i>
+                        </div>
+                    </div>
+
+                    <!-- Price Range Select (PKR Lacs) -->
+                    <div class="md:col-span-3 flex flex-col justify-end">
+                        <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1 ml-1">Budget (PKR)</label>
+                        <div class="flex gap-2">
+                            <select id="hero-price-select" onchange="syncPriceFilter(this.value)" class="w-full px-3.5 py-3 bg-slate-100 hover:bg-slate-200/70 focus:bg-white border border-slate-200 focus:border-emerald-500 rounded-xl text-sm font-medium focus:outline-none transition cursor-pointer">
+                                <option value="all">Any Price</option>
+                                <option value="under-15">Under 15 Lacs</option>
+                                <option value="15-30">15 – 30 Lacs</option>
+                                <option value="30-50">30 – 50 Lacs</option>
+                                <option value="50-80">50 – 80 Lacs</option>
+                                <option value="above-80">80 Lacs – 1.5 Cr+</option>
+                            </select>
+                            <button onclick="scrollToListings()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-3 rounded-xl font-bold text-sm shadow-md transition flex items-center justify-center shrink-0" title="Search Cars">
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Browse Tags -->
+                <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center gap-2">
+                    <span class="text-xs font-semibold text-slate-500 mr-1"><i class="fa-solid fa-fire text-crimson-500 mr-1"></i>Popular in Attock:</span>
+                    <button onclick="quickSearchTag('Corolla')" class="text-xs bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 hover:border-emerald-200 border border-slate-200 text-slate-700 px-3 py-1.5 rounded-full font-medium transition">Toyota Corolla</button>
+                    <button onclick="quickSearchTag('Civic')" class="text-xs bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 hover:border-emerald-200 border border-slate-200 text-slate-700 px-3 py-1.5 rounded-full font-medium transition">Honda Civic</button>
+                    <button onclick="quickSearchTag('Alto')" class="text-xs bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 hover:border-emerald-200 border border-slate-200 text-slate-700 px-3 py-1.5 rounded-full font-medium transition">Suzuki Alto</button>
+                    <button onclick="quickSearchTag('Mehran')" class="text-xs bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 hover:border-emerald-200 border border-slate-200 text-slate-700 px-3 py-1.5 rounded-full font-medium transition">Suzuki Mehran</button>
+                    <button onclick="quickSearchTag('Cultus')" class="text-xs bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 hover:border-emerald-200 border border-slate-200 text-slate-700 px-3 py-1.5 rounded-full font-medium transition">Suzuki Cultus</button>
+                    <button onclick="quickSearchTag('SUV')" class="text-xs bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 hover:border-emerald-200 border border-slate-200 text-slate-700 px-3 py-1.5 rounded-full font-medium transition">SUVs / Crossovers</button>
+                    <button onclick="resetAllFilters()" class="text-xs text-crimson-600 hover:underline font-semibold ml-auto">Reset Filters</button>
+                </div>
+            </div>
+
+            <!-- Local Stats Strip -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto mt-8 text-center">
+                <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-3">
+                    <div class="text-xl sm:text-2xl font-extrabold text-emerald-400">8 Tehsils</div>
+                    <div class="text-xs text-slate-300">Complete District Coverage</div>
+                </div>
+                <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-3">
+                    <div class="text-xl sm:text-2xl font-extrabold text-white">0% Commission</div>
+                    <div class="text-xs text-slate-300">Direct Buyer-Seller Deals</div>
+                </div>
+                <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-3">
+                    <div class="text-xl sm:text-2xl font-extrabold text-emerald-400">ISB / RWP / ATK</div>
+                    <div class="text-xs text-slate-300">Verified Registered Cars</div>
+                </div>
+                <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-3">
+                    <div class="text-xl sm:text-2xl font-extrabold text-white">Instant WhatsApp</div>
+                    <div class="text-xs text-slate-300">Connect in One Tap</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Marketplace Section -->
+    <main id="listings-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-14">
+        
+        <!-- Section Header & Sort Controls -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+            <div>
+                <div class="flex items-center gap-2 text-emerald-600 font-bold text-xs uppercase tracking-wider mb-1">
+                    <i class="fa-solid fa-car"></i> Live Attock Inventory
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900">Featured & Latest Cars in Attock</h2>
+                <p id="results-counter" class="text-sm text-slate-500 mt-1">Showing all available vehicles across Attock District</p>
+            </div>
+
+            <!-- Sort Dropdown -->
+            <div class="flex flex-wrap items-center gap-3">
+                <label for="sort-select" class="text-xs font-bold uppercase text-slate-500">Sort By:</label>
+                <select id="sort-select" onchange="applyAllFilters()" class="bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-700 focus:outline-none focus:border-emerald-500 shadow-sm cursor-pointer">
+                    <option value="newest">Newest Ads First</option>
+                    <option value="price-low">Price: Low to High (PKR)</option>
+                    <option value="price-high">Price: High to Low (PKR)</option>
+                    <option value="mileage-low">Lowest Mileage (km)</option>
+                    <option value="year-new">Model Year: Newest</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Interactive Filter Bar -->
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 mb-8">
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+                <!-- Area Filter -->
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">Neighborhood / Tehsil</label>
+                    <select id="filter-area" onchange="syncAreaFromBar(this.value)" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm font-medium text-slate-700 focus:outline-none focus:border-emerald-500">
+                        <option value="All">All Attock</option>
+                        <option value="Attock Cantt">Attock Cantt</option>
+                        <option value="Attock City">Attock City</option>
+                        <option value="Kamra">Kamra</option>
+                        <option value="Hazro">Hazro</option>
+                        <option value="Hassan Abdal">Hassan Abdal</option>
+                        <option value="Fateh Jang">Fateh Jang</option>
+                        <option value="Pindigheb">Pindigheb</option>
+                        <option value="Jand">Jand</option>
+                    </select>
+                </div>
+
+                <!-- Price Range Filter -->
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">Price Range (PKR)</label>
+                    <select id="filter-price" onchange="syncPriceFromBar(this.value)" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm font-medium text-slate-700 focus:outline-none focus:border-emerald-500">
+                        <option value="all">All Prices</option>
+                        <option value="under-15">Under 15 Lacs</option>
+                        <option value="15-30">15 – 30 Lacs</option>
+                        <option value="30-50">30 – 50 Lacs</option>
+                        <option value="50-80">50 – 80 Lacs</option>
+                        <option value="above-80">Above 80 Lacs</option>
+                    </select>
+                </div>
+
+                <!-- Fuel Type Filter -->
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">Fuel Type</label>
+                    <select id="filter-fuel" onchange="applyAllFilters()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm font-medium text-slate-700 focus:outline-none focus:border-emerald-500">
+                        <option value="All">All Fuel Types</option>
+                        <option value="Petrol">Petrol</option>
+                        <option value="Hybrid">Hybrid</option>
+                        <option value="Diesel">Diesel</option>
+                    </select>
+                </div>
+
+                <!-- Transmission Filter -->
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">Transmission</label>
+                    <select id="filter-transmission" onchange="applyAllFilters()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm font-medium text-slate-700 focus:outline-none focus:border-emerald-500">
+                        <option value="All">Automatic & Manual</option>
+                        <option value="Automatic">Automatic</option>
+                        <option value="Manual">Manual</option>
+                    </select>
+                </div>
+
+                <!-- Clear / Verified Filter -->
+                <div class="col-span-2 sm:col-span-1 flex items-end">
+                    <button onclick="resetAllFilters()" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm py-2 px-3 rounded-xl transition flex items-center justify-center gap-1.5 border border-slate-200">
+                        <i class="fa-solid fa-rotate-left text-xs"></i> Clear All
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Car Listings Grid -->
+        <div id="cars-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Dynamic Car Cards Injected Here -->
+        </div>
+
+        <!-- Empty State (Shown when no cars match filters) -->
+        <div id="empty-state" class="hidden text-center py-16 bg-white rounded-2xl border border-slate-200 shadow-sm">
+            <div class="w-16 h-16 bg-slate-100 text-slate-400 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">
+                <i class="fa-solid fa-car-burst"></i>
+            </div>
+            <h3 class="text-xl font-bold text-navy-900 mb-2">No Cars Found Matching Your Filters</h3>
+            <p class="text-slate-500 text-sm max-w-md mx-auto mb-6">Try expanding your search to "All Attock District" or adjusting your PKR budget range.</p>
+            <button onclick="resetAllFilters()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-6 py-2.5 rounded-xl transition">
+                Show All Attock Cars
+            </button>
+        </div>
+    </main>
+
+    <!-- Local Attock Automotive Hub & PKR Calculator Section -->
+    <section id="local-hub" class="bg-navy-900 text-white py-14 md:py-20 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                
+                <!-- Left: Popular Attock Auto Showrooms & Bazaars (7 cols) -->
+                <div class="lg:col-span-7">
+                    <div class="inline-flex items-center gap-2 text-emerald-400 font-bold text-xs uppercase tracking-wider mb-2">
+                        <i class="fa-solid fa-store"></i> Trusted Local Hubs
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold mb-3">Popular Car Markets & Dealers in Attock</h2>
+                    <p class="text-slate-400 text-sm mb-6">Prefer inspecting cars in person? Visit Attock's most established automotive clusters for weekend Jumma/Sunday car bazaars and showroom deals.</p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <!-- Hub Card 1 -->
+                        <div class="bg-navy-800/90 border border-slate-700/80 rounded-2xl p-5 hover:border-emerald-500/50 transition">
+                            <div class="flex items-start justify-between mb-3">
+                                <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-lg">
+                                    <i class="fa-solid fa-building-shield"></i>
+                                </div>
+                                <span class="text-xs font-semibold bg-emerald-500/20 text-emerald-300 px-2.5 py-1 rounded-full">120+ Cars</span>
+                            </div>
+                            <h3 class="font-bold text-lg text-white mb-1">Kamra Road & PAC Auto Hub</h3>
+                            <p class="text-xs text-slate-400 mb-3">Main GT Road Kamra Cantt — Known for well-maintained family sedans, Japanese imports, and officer-owned vehicles.</p>
+                            <button onclick="filterBySpecificArea('Kamra')" class="text-xs font-bold text-emerald-400 hover:text-emerald-300 flex items-center gap-1">
+                                Browse Kamra Cars <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+
+                        <!-- Hub Card 2 -->
+                        <div class="bg-navy-800/90 border border-slate-700/80 rounded-2xl p-5 hover:border-emerald-500/50 transition">
+                            <div class="flex items-start justify-between mb-3">
+                                <div class="w-10 h-10 rounded-xl bg-crimson-500/20 text-crimson-400 flex items-center justify-center text-lg">
+                                    <i class="fa-solid fa-car-rear"></i>
+                                </div>
+                                <span class="text-xs font-semibold bg-slate-700 text-slate-300 px-2.5 py-1 rounded-full">95+ Cars</span>
+                            </div>
+                            <h3 class="font-bold text-lg text-white mb-1">Attock Cantt & Fawara Chowk</h3>
+                            <p class="text-xs text-slate-400 mb-3">Cantt Commercial Area & Civil Bazar — Central hub for Suzuki hatchbacks, Corollas, and instant cash transfers.</p>
+                            <button onclick="filterBySpecificArea('Attock Cantt')" class="text-xs font-bold text-emerald-400 hover:text-emerald-300 flex items-center gap-1">
+                                Browse Attock Cantt Cars <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+
+                        <!-- Hub Card 3 -->
+                        <div class="bg-navy-800/90 border border-slate-700/80 rounded-2xl p-5 hover:border-emerald-500/50 transition">
+                            <div class="flex items-start justify-between mb-3">
+                                <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center text-lg">
+                                    <i class="fa-solid fa-road"></i>
+                                </div>
+                                <span class="text-xs font-semibold bg-slate-700 text-slate-300 px-2.5 py-1 rounded-full">85+ Cars</span>
+                            </div>
+                            <h3 class="font-bold text-lg text-white mb-1">Hassan Abdal GT Road Dealers</h3>
+                            <p class="text-xs text-slate-400 mb-3">Near Hazara Expressway Interchange — Prime spot for SUVs, 4x4 pickups, and Islamabad-registered vehicles.</p>
+                            <button onclick="filterBySpecificArea('Hassan Abdal')" class="text-xs font-bold text-emerald-400 hover:text-emerald-300 flex items-center gap-1">
+                                Browse Hassan Abdal Cars <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+
+                        <!-- Hub Card 4 -->
+                        <div class="bg-navy-800/90 border border-slate-700/80 rounded-2xl p-5 hover:border-emerald-500/50 transition">
+                            <div class="flex items-start justify-between mb-3">
+                                <div class="w-10 h-10 rounded-xl bg-sky-500/20 text-sky-400 flex items-center justify-center text-lg">
+                                    <i class="fa-solid fa-handshake"></i>
+                                </div>
+                                <span class="text-xs font-semibold bg-slate-700 text-slate-300 px-2.5 py-1 rounded-full">70+ Cars</span>
+                            </div>
+                            <h3 class="font-bold text-lg text-white mb-1">Hazro & Chhachh Motors</h3>
+                            <p class="text-xs text-slate-400 mb-3">Hattian Road & Hazro City — Popular for fresh UK/overseas family cars, Honda Civics, and low-mileage hybrids.</p>
+                            <button onclick="filterBySpecificArea('Hazro')" class="text-xs font-bold text-emerald-400 hover:text-emerald-300 flex items-center gap-1">
+                                Browse Hazro Cars <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: PKR Car Installment & Valuation Estimator (5 cols) -->
+                <div id="calculator-section" class="lg:col-span-5 bg-white text-slate-800 rounded-2xl p-6 shadow-2xl">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">PKR Finance Tool</span>
+                            <h3 class="text-xl font-extrabold text-navy-900">Monthly Installment Estimator</h3>
+                        </div>
+                        <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
+                            <i class="fa-solid fa-calculator text-lg"></i>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between text-xs font-bold mb-1">
+                                <span class="text-slate-500">Car Price (PKR Lacs)</span>
+                                <span id="calc-price-display" class="text-navy-900">35.0 Lacs</span>
+                            </div>
+                            <input type="range" id="calc-price" min="8" max="150" step="1" value="35" oninput="calculateInstallment()" class="w-full accent-emerald-600 cursor-pointer">
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs font-bold mb-1">
+                                <span class="text-slate-500">Down Payment (%)</span>
+                                <span id="calc-down-display" class="text-navy-900">30% (10.5 Lacs)</span>
+                            </div>
+                            <input type="range" id="calc-down" min="20" max="70" step="5" value="30" oninput="calculateInstallment()" class="w-full accent-emerald-600 cursor-pointer">
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Tenure (Years)</label>
+                                <select id="calc-tenure" onchange="calculateInstallment()" class="w-full bg-slate-100 border border-slate-200 rounded-xl px-3 py-2 text-sm font-semibold">
+                                    <option value="1">1 Year (12 Mos)</option>
+                                    <option value="2">2 Years (24 Mos)</option>
+                                    <option value="3" selected>3 Years (36 Mos)</option>
+                                    <option value="5">5 Years (60 Mos)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Bank Markup Rate</label>
+                                <select id="calc-rate" onchange="calculateInstallment()" class="w-full bg-slate-100 border border-slate-200 rounded-xl px-3 py-2 text-sm font-semibold">
+                                    <option value="14">14% (Islamic Auto)</option>
+                                    <option value="16" selected>16% (Standard Bank)</option>
+                                    <option value="18">18% (Flexible Plan)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-900 text-white rounded-xl p-4 mt-2">
+                            <div class="flex justify-between items-center border-b border-slate-700 pb-2.5 mb-2.5">
+                                <span class="text-xs text-slate-400">Estimated Monthly Installment</span>
+                                <span id="calc-monthly-result" class="text-xl font-extrabold text-emerald-400">PKR 86,100 / mo</span>
+                            </div>
+                            <div class="flex justify-between text-xs text-slate-300">
+                                <span>Financed Amount: <strong id="calc-financed-display" class="text-white">24.5 Lacs</strong></span>
+                                <span>Available at Attock Banks</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Sell Your Car Banner -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="bg-gradient-to-r from-emerald-700 to-navy-900 rounded-3xl p-6 sm:p-10 text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
+            <div class="max-w-xl">
+                <span class="inline-block bg-white/15 text-emerald-200 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-3">Sell Fast in Attock</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">Want to Sell Your Car in Attock Today?</h2>
+                <p class="text-emerald-100/90 text-sm sm:text-base">Post your ad in 60 seconds and reach thousands of serious local buyers in Attock Cantt, Kamra, Hazro, and Fateh Jang without paying dealer commissions.</p>
+            </div>
+            <button onclick="openPostAdModal()" class="bg-white text-navy-900 hover:bg-emerald-50 font-extrabold px-7 py-4 rounded-2xl shadow-lg transition transform hover:-translate-y-0.5 shrink-0 flex items-center gap-2.5">
+                <i class="fa-solid fa-tag text-crimson-600"></i>
+                <span>Post Your Car Ad Free</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-navy-950 text-slate-400 border-t border-slate-800 pt-12 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 pb-8 border-b border-slate-800">
+                <div class="md:col-span-1">
+                    <div class="flex items-center gap-2.5 mb-3">
+                        <div class="w-9 h-9 rounded-lg bg-emerald-600 flex items-center justify-center text-white">
+                            <i class="fa-solid fa-car-side"></i>
+                        </div>
+                        <span class="text-xl font-extrabold text-white">Attock<span class="text-emerald-400">Wheels</span></span>
+                    </div>
+                    <p class="text-xs leading-relaxed text-slate-400">
+                        Attock District's dedicated online automotive classifieds platform. Connecting local car buyers and sellers from Kamra to Jand.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold text-sm mb-3">Browse by Attock Tehsil</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><button onclick="filterBySpecificArea('Attock Cantt')" class="hover:text-emerald-400 transition">Cars in Attock Cantt</button></li>
+                        <li><button onclick="filterBySpecificArea('Kamra')" class="hover:text-emerald-400 transition">Cars in Kamra & PAC</button></li>
+                        <li><button onclick="filterBySpecificArea('Hazro')" class="hover:text-emerald-400 transition">Cars in Hazro (Chhachh)</button></li>
+                        <li><button onclick="filterBySpecificArea('Hassan Abdal')" class="hover:text-emerald-400 transition">Cars in Hassan Abdal</button></li>
+                        <li><button onclick="filterBySpecificArea('Fateh Jang')" class="hover:text-emerald-400 transition">Cars in Fateh Jang</button></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold text-sm mb-3">Popular Makes in Attock</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><button onclick="quickSearchTag('Toyota')" class="hover:text-emerald-400 transition">Toyota Corolla & Yaris</button></li>
+                        <li><button onclick="quickSearchTag('Suzuki')" class="hover:text-emerald-400 transition">Suzuki Alto, Cultus & Mehran</button></li>
+                        <li><button onclick="quickSearchTag('Honda')" class="hover:text-emerald-400 transition">Honda Civic & City</button></li>
+                        <li><button onclick="quickSearchTag('SUV')" class="hover:text-emerald-400 transition">Kia Sportage & Hyundai Tucson</button></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold text-sm mb-3">Safety Tips for Attock Buyers</h4>
+                    <ul class="space-y-2 text-xs text-slate-400">
+                        <li><i class="fa-solid fa-check text-emerald-500 mr-1.5"></i>Meet at public places (Cantt, Fawara Chowk, GT Road)</li>
+                        <li><i class="fa-solid fa-check text-emerald-500 mr-1.5"></i>Verify Excise smart card & biometric transfer</li>
+                        <li><i class="fa-solid fa-check text-emerald-500 mr-1.5"></i>Inspect engine & auction sheet before token</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500 gap-2">
+                <p>&copy; 2026 AttockWheels.pk — Built exclusively for Attock, Punjab, Pakistan.</p>
+                <p>All prices listed in Pakistani Rupees (PKR Lacs / Crores).</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 1: CAR DETAILS & SELLER CONTACT MODAL                           -->
+    <!-- ===================================================================== -->
+    <div id="car-detail-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-navy-950/80 backdrop-blur-sm p-3 sm:p-6 flex items-center justify-center">
+        <div class="bg-white rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl border border-slate-200 my-auto animate-[fadeIn_0.2s_ease-out]">
+            <!-- Modal Header -->
+            <div class="flex items-center justify-between px-6 py-4 bg-slate-50 border-b border-slate-200">
+                <div class="flex items-center gap-2">
+                    <span id="modal-verified-badge" class="bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-1 rounded-full flex items-center gap-1">
+                        <i class="fa-solid fa-circle-check"></i> Verified Attock Seller
+                    </span>
+                    <span id="modal-posted-time" class="text-xs text-slate-400">Posted 2 hours ago</span>
+                </div>
+                <button onclick="closeCarDetailModal()" class="w-9 h-9 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-700 flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div id="modal-detail-content" class="p-6 max-h-[82vh] overflow-y-auto">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 2: POST AN AD / SELL YOUR CAR MODAL                             -->
+    <!-- ===================================================================== -->
+    <div id="post-ad-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-navy-950/80 backdrop-blur-sm p-3 sm:p-6 flex items-center justify-center">
+        <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-slate-200 my-auto">
+            <!-- Header -->
+            <div class="bg-navy-900 text-white px-6 py-5 flex items-center justify-between">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Free Classified Listing</span>
+                    <h3 class="text-xl font-extrabold">Post Your Car Ad in Attock</h3>
+                </div>
+                <button onclick="closePostAdModal()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Form -->
+            <form id="post-ad-form" onsubmit="handlePostAdSubmit(event)" class="p-6 space-y-4 max-h-[80vh] overflow-y-auto">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Car Make & Model *</label>
+                        <input type="text" id="ad-title" required placeholder="e.g. Toyota Corolla GLi 1.3" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-emerald-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Model Year *</label>
+                        <input type="number" id="ad-year" required min="1985" max="2026" value="2020" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-emerald-500">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Price (PKR Lacs) *</label>
+                        <input type="number" id="ad-price" required step="0.1" min="2" max="500" placeholder="e.g. 34.5" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-emerald-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Mileage (km) *</label>
+                        <input type="number" id="ad-mileage" required min="0" max="500000" placeholder="e.g. 58000" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-emerald-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Registration City *</label>
+                        <select id="ad-reg" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-emerald-500">
+                            <option value="Islamabad">Islamabad</option>
+                            <option value="Attock">Attock</option>
+                            <option value="Rawalpindi">Rawalpindi</option>
+                            <option value="Punjab">Punjab (Lahore/Other)</option>
+                            <option value="Unregistered">Unregistered (Zero Meter)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Attock Area / Tehsil *</label>
+                        <select id="ad-area" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-emerald-500">
+                            <option value="Attock Cantt">Attock Cantt</option>
+                            <option value="Attock City">Attock City</option>
+                            <option value="Kamra">Kamra</option>
+                            <option value="Hazro">Hazro</option>
+                            <option value="Hassan Abdal">Hassan Abdal</option>
+                            <option value="Fateh Jang">Fateh Jang</option>
+                            <option value="Pindigheb">Pindigheb</option>
+                            <option value="Jand">Jand</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Transmission *</label>
+                        <select id="ad-transmission" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-emerald-500">
+                            <option value="Automatic">Automatic</option>
+                            <option value="Manual">Manual</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Fuel Type *</label>
+                        <select id="ad-fuel" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-emerald-500">
+                            <option value="Petrol">Petrol</option>
+                            <option value="Hybrid">Hybrid</option>
+                            <option value="Diesel">Diesel</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Body Color</label>
+                        <select id="ad-color" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-emerald-500">
+                            <option value="Super White">Super White</option>
+                            <option value="Silver Metallic">Silver Metallic</option>
+                            <option value="Attitude Black">Attitude Black</option>
+                            <option value="Gun Metallic">Gun Metallic</option>
+                            <option value="Pearl Red">Pearl Red</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Seller Name *</label>
+                        <input type="text" id="ad-seller" required placeholder="e.g. Tariq Mahmood" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-emerald-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Mobile / WhatsApp *</label>
+                        <input type="tel" id="ad-phone" required placeholder="0300-5123456" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-emerald-500">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Condition & Description *</label>
+                    <textarea id="ad-description" rows="3" required placeholder="Mention bumper-to-bumper genuine paint, tyre condition, token tax paid, biometric availability, exact meetup point in Attock..." class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-emerald-500"></textarea>
+                </div>
+
+                <div class="pt-2 flex items-center justify-end gap-3 border-t border-slate-200">
+                    <button type="button" onclick="closePostAdModal()" class="px-5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">Cancel</button>
+                    <button type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-6 py-2.5 rounded-xl shadow-lg shadow-emerald-600/25 transition flex items-center gap-2">
+                        <i class="fa-solid fa-paper-plane"></i> Publish Ad Now
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- TOAST NOTIFICATION MESSAGE BOX (Replaces alert)                       -->
+    <!-- ===================================================================== -->
+    <div id="toast-box" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-navy-900 text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-slate-700 flex items-center gap-3 max-w-sm">
+            <div id="toast-icon" class="w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <div>
+                <h4 id="toast-title" class="text-sm font-bold">Success</h4>
+                <p id="toast-message" class="text-xs text-slate-300">Action completed.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT APPLICATION LOGIC                                          -->
+    <!-- ===================================================================== -->
+    <script>
+        // Initial Realistic Car Dataset Tailored for Attock District
+        let carListings = [
+            {
+                id: 101,
+                title: "Toyota Corolla Altis Grande X 1.8",
+                make: "Toyota",
+                category: "used",
+                bodyType: "Sedan",
+                year: 2021,
+                priceLacs: 54.5,
+                mileage: 42000,
+                fuel: "Petrol",
+                transmission: "Automatic",
+                regCity: "Islamabad",
+                area: "Attock Cantt",
+                landmark: "Near Askari / Cantt Officers Colony",
+                color: "Super White",
+                engine: "1800 cc",
+                sellerName: "Sqn Ldr (R) Kamran Ahmed",
+                sellerType: "Individual Owner",
+                phone: "0321-5489210",
+                verified: true,
+                featured: true,
+                postedAt: "1 hour ago",
+                carColorHex: "#F8FAFC",
+                accentHex: "#0F172A",
+                highlights: ["Bumper-to-Bumper Genuine", "Biometric On Spot", "New Yokohama Tyres", "Complete Toyota Service History"],
+                description: "First owner officer-driven Toyota Corolla Altis Grande X in pristine condition. Kept with extreme care in Attock Cantt. Zero touchups, sunroof working smoothly, token tax paid up to June 2026."
+            },
+            {
+                id: 102,
+                title: "Suzuki Alto VXR AGS",
+                make: "Suzuki",
+                category: "used",
+                bodyType: "Hatchback",
+                year: 2023,
+                priceLacs: 26.8,
+                mileage: 18500,
+                fuel: "Petrol",
+                transmission: "Automatic",
+                regCity: "Islamabad",
+                area: "Kamra",
+                landmark: "PAC Kamra Gate 2 / GT Road",
+                color: "Silver Metallic",
+                engine: "660 cc",
+                sellerName: "Zeeshan Haider",
+                sellerType: "Verified Seller",
+                phone: "0300-8541290",
+                verified: true,
+                featured: true,
+                postedAt: "3 hours ago",
+                carColorHex: "#CBD5E1",
+                accentHex: "#1E293B",
+                highlights: ["21 km/l Fuel Average", "Original Smart Card", "100% Original Paint", "Android Panel & Back Cam"],
+                description: "Almost brand new Suzuki Alto VXR AGS (Automatic) used locally between Kamra and Attock City. Extremely fuel-efficient, chilled AC, spare wheel unused. Serious buyers can inspect at PAC Kamra."
+            },
+            {
+                id: 103,
+                title: "Honda Civic Oriel 1.8 i-VTEC",
+                make: "Honda",
+                category: "used",
+                bodyType: "Sedan",
+                year: 2019,
+                priceLacs: 46.0,
+                mileage: 64000,
+                fuel: "Petrol",
+                transmission: "Automatic",
+                regCity: "Islamabad",
+                area: "Hazro",
+                landmark: "Hattian Road, Hazro City",
+                color: "Attitude Black",
+                engine: "1800 cc",
+                sellerName: "Chaudhry Bilal Akram",
+                sellerType: "Chhachh Motors Hazro",
+                phone: "0312-9044112",
+                verified: true,
+                featured: false,
+                postedAt: "5 hours ago",
+                carColorHex: "#1E293B",
+                accentHex: "#10B981",
+                highlights: ["Sunroof & Leather Seats", "2-Digit ISB Number", "Freshly Maintained", "Exchange Possible"],
+                description: "Clean Honda Civic X Oriel in crystal black. Only one rear fender minor touchup due to scratch, rest all genuine seals. Smooth CVT transmission, great suspension for GT Road drives."
+            },
+            {
+                id: 104,
+                title: "Kia Sportage AWD",
+                make: "Kia",
+                category: "used",
+                bodyType: "SUV",
+                year: 2022,
+                priceLacs: 72.5,
+                mileage: 31000,
+                fuel: "Petrol",
+                transmission: "Automatic",
+                regCity: "Islamabad",
+                area: "Hassan Abdal",
+                landmark: "GT Road Near Hazara Interchange",
+                color: "Gun Metallic",
+                engine: "2000 cc",
+                sellerName: "Malik Usman Khattak",
+                sellerType: "Abdal Auto Hub",
+                phone: "0333-5198743",
+                verified: true,
+                featured: true,
+                postedAt: "6 hours ago",
+                carColorHex: "#475569",
+                accentHex: "#059669",
+                highlights: ["Panoramic Sunroof", "All-Wheel Drive (AWD)", "First Owner", "Under Kia Warranty"],
+                description: "Showroom condition Kia Sportage AWD parked in Hassan Abdal. Ideal family SUV for Islamabad motorway and northern trips. Complete file and original number plates available."
+            },
+            {
+                id: 105,
+                title: "Suzuki Mehran VXR Euro II",
+                make: "Suzuki",
+                category: "used",
+                bodyType: "Hatchback",
+                year: 2018,
+                priceLacs: 12.4,
+                mileage: 79000,
+                fuel: "Petrol",
+                transmission: "Manual",
+                regCity: "Attock",
+                area: "Attock City",
+                landmark: "Fawara Chowk / Civil Bazar",
+                color: "Super White",
+                engine: "800 cc",
+                sellerName: "Haji Muhammad Nawaz",
+                sellerType: "Individual Owner",
+                phone: "0345-5821044",
+                verified: true,
+                featured: false,
+                postedAt: "1 day ago",
+                carColorHex: "#F1F5F9",
+                accentHex: "#DC2626",
+                highlights: ["Attock Local Number", "Factory Fitted AC", "Water-Dropping Engine", "Low Maintenance"],
+                description: "Well-kept 2018 Suzuki Mehran VXR with Attock registration. Clean interior, soundless engine, new battery installed last month. Best budget family car in Attock City."
+            },
+            {
+                id: 106,
+                title: "Toyota Prius S Hybrid 1.8",
+                make: "Toyota",
+                category: "used",
+                bodyType: "Sedan",
+                year: 2017,
+                priceLacs: 48.5,
+                mileage: 88000,
+                fuel: "Hybrid",
+                transmission: "Automatic",
+                regCity: "Islamabad",
+                area: "Fateh Jang",
+                landmark: "Kohat Road, Fateh Jang",
+                color: "Pearl Red",
+                engine: "1800 cc Hybrid",
+                sellerName: "Sardar Fahad Mahmood",
+                sellerType: "Verified Seller",
+                phone: "0301-5567821",
+                verified: true,
+                featured: false,
+                postedAt: "1 day ago",
+                carColorHex: "#B91C1C",
+                accentHex: "#F8FAFC",
+                highlights: ["ABS & Hybrid Battery 100%", "25+ km/l Local Average", "4.5 Grade Auction Sheet", "Push Start & Cruise"],
+                description: "Imported Toyota Prius 4th Gen in eye-catching red wine shade. Hybrid battery health verified via scanner. Very economical daily commute between Fateh Jang and Islamabad."
+            },
+            {
+                id: 107,
+                title: "Suzuki Cultus VXL",
+                make: "Suzuki",
+                category: "used",
+                bodyType: "Hatchback",
+                year: 2021,
+                priceLacs: 31.2,
+                mileage: 39000,
+                fuel: "Petrol",
+                transmission: "Manual",
+                regCity: "Rawalpindi",
+                area: "Pindigheb",
+                landmark: "Talagang Road, Pindigheb",
+                color: "Silver Metallic",
+                engine: "1000 cc",
+                sellerName: "Raja Adnan Kiyani",
+                sellerType: "Individual Owner",
+                phone: "0315-5092341",
+                verified: false,
+                featured: false,
+                postedAt: "2 days ago",
+                carColorHex: "#94A3B8",
+                accentHex: "#0F172A",
+                highlights: ["Alloy Rims & Fog Lamps", "Dual Airbags & ABS", "Genuine Mileage", "Single Hand Used"],
+                description: "Suzuki Cultus VXL manual in immaculate condition. Used by a school principal in Pindigheb. Clean seats, chilled AC, no mechanical work required."
+            },
+            {
+                id: 108,
+                title: "Toyota Hilux Revo Rocco 2.8",
+                make: "Toyota",
+                category: "new",
+                bodyType: "SUV",
+                year: 2025,
+                priceLacs: 142.0,
+                mileage: 1200,
+                fuel: "Diesel",
+                transmission: "Automatic",
+                regCity: "Unregistered",
+                area: "Attock Cantt",
+                landmark: "Kamra Road Showroom Line",
+                color: "Attitude Black",
+                engine: "2800 cc Turbo Diesel",
+                sellerName: "Attock Prime Motors",
+                sellerType: "Authorized Showroom",
+                phone: "0300-5009911",
+                verified: true,
+                featured: true,
+                postedAt: "Just now",
+                carColorHex: "#0F172A",
+                accentHex: "#EF4444",
+                highlights: ["Zero-Meter Condition", "Unregistered Open Invoice", "4x4 Off-Road Package", "Ready Delivery in Attock"],
+                description: "Fresh 2025 Toyota Hilux Revo Rocco available for immediate delivery at our Kamra Road showroom in Attock Cantt. Zero meter invoice ready for buyer's name registration."
+            },
+            {
+                id: 109,
+                title: "Honda City Aspire 1.5",
+                make: "Honda",
+                category: "used",
+                bodyType: "Sedan",
+                year: 2020,
+                priceLacs: 37.8,
+                mileage: 52000,
+                fuel: "Petrol",
+                transmission: "Automatic",
+                regCity: "Islamabad",
+                area: "Jand",
+                landmark: "Mianwali Road, Jand City",
+                color: "Super White",
+                engine: "1500 cc",
+                sellerName: "Dr. Farhan Niazi",
+                sellerType: "Individual Owner",
+                phone: "0334-8912033",
+                verified: true,
+                featured: false,
+                postedAt: "3 days ago",
+                carColorHex: "#F8FAFC",
+                accentHex: "#059669",
+                highlights: ["Navigation & Leather Interior", "Doctor Driven", "All Seals Intact", "Biometric Available"],
+                description: "Doctor-owned Honda City Aspire 1.5 Prosmatec in Jand. Kept covered in garage, timely oil changes, smooth drive with zero rattles."
+            }
+        ];
+
+        let activeCategory = 'all';
+
+        // Format Price in PKR Lacs / Crores cleanly
+        function formatPKRPrice(lacs) {
+            if (lacs >= 100) {
+                const crores = (lacs / 100).toFixed(2).replace(/\.00$/, '');
+                return `PKR ${crores} Crore`;
+            }
+            return `PKR ${Number(lacs).toFixed(1).replace(/\.0$/, '')} Lacs`;
+        }
+
+        // Generate Clean Vector Car Illustration SVG tailored to bodyType & color
+        function getCarIllustrationSVG(car) {
+            const bodyColor = car.carColorHex || '#CBD5E1';
+            const isDark = ['#0F172A', '#1E293B', '#475569', '#B91C1C'].includes(bodyColor);
+            const strokeColor = isDark ? '#94A3B8' : '#334155';
+            const windowColor = isDark ? '#334155' : '#1E293B';
+
+            if (car.bodyType === 'SUV') {
+                return `
+                <svg viewBox="0 0 400 180" class="w-full h-full object-contain drop-shadow-md">
+                    <defs>
+                        <linearGradient id="bg-${car.id}" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#E2E8F0"/>
+                            <stop offset="100%" stop-color="#CBD5E1"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="400" height="180" fill="url(#bg-${car.id})"/>
+                    <ellipse cx="200" cy="148" rx="145" ry="10" fill="#94A3B8" opacity="0.45"/>
+                    <!-- SUV Body -->
+                    <path d="M55,122 L60,88 L115,82 L148,52 L285,52 L322,82 L345,92 L345,125 L312,125 A26,26 0 0,0 260,125 L142,125 A26,26 0 0,0 90,125 Z" fill="${bodyColor}" stroke="${strokeColor}" stroke-width="2.5"/>
+                    <!-- Windows -->
+                    <path d="M153,58 L212,58 L212,82 L125,82 Z" fill="${windowColor}"/>
+                    <path d="M220,58 L280,58 L310,82 L220,82 Z" fill="${windowColor}"/>
+                    <!-- Wheels -->
+                    <circle cx="116" cy="126" r="23" fill="#0F172A"/>
+                    <circle cx="116" cy="126" r="12" fill="#94A3B8"/>
+                    <circle cx="286" cy="126" r="23" fill="#0F172A"/>
+                    <circle cx="286" cy="126" r="12" fill="#94A3B8"/>
+                    <!-- Headlight & Taillight -->
+                    <path d="M332,88 L345,92 L342,102 L328,99 Z" fill="#FDE047"/>
+                    <path d="M57,90 L68,89 L66,102 L56,102 Z" fill="#EF4444"/>
+                </svg>`;
+            } else if (car.bodyType === 'Hatchback') {
+                return `
+                <svg viewBox="0 0 400 180" class="w-full h-full object-contain drop-shadow-md">
+                    <rect width="400" height="180" fill="#E2E8F0"/>
+                    <ellipse cx="200" cy="148" rx="135" ry="9" fill="#94A3B8" opacity="0.45"/>
+                    <!-- Hatchback Body -->
+                    <path d="M75,124 L82,82 L120,58 L235,58 L275,86 L328,94 L332,125 L298,125 A23,23 0 0,0 252,125 L150,125 A23,23 0 0,0 104,125 Z" fill="${bodyColor}" stroke="${strokeColor}" stroke-width="2.5"/>
+                    <!-- Windows -->
+                    <path d="M126,64 L182,64 L182,86 L95,86 Z" fill="${windowColor}"/>
+                    <path d="M190,64 L232,64 L264,86 L190,86 Z" fill="${windowColor}"/>
+                    <!-- Wheels -->
+                    <circle cx="127" cy="126" r="20" fill="#0F172A"/>
+                    <circle cx="127" cy="126" r="10" fill="#CBD5E1"/>
+                    <circle cx="275" cy="126" r="20" fill="#0F172A"/>
+                    <circle cx="275" cy="126" r="10" fill="#CBD5E1"/>
+                    <!-- Lights -->
+                    <path d="M318,93 L331,96 L329,105 L314,103 Z" fill="#FDE047"/>
+                    <path d="M77,86 L87,86 L85,100 L75,100 Z" fill="#EF4444"/>
+                </svg>`;
+            } else {
+                // Sedan Default
+                return `
+                <svg viewBox="0 0 400 180" class="w-full h-full object-contain drop-shadow-md">
+                    <rect width="400" height="180" fill="#E2E8F0"/>
+                    <ellipse cx="200" cy="148" rx="145" ry="9" fill="#94A3B8" opacity="0.45"/>
+                    <!-- Sedan Body -->
+                    <path d="M52,122 L58,92 L95,86 L142,56 L252,56 L296,86 L346,94 L348,124 L310,124 A24,24 0 0,0 262,124 L142,124 A24,24 0 0,0 94,124 Z" fill="${bodyColor}" stroke="${strokeColor}" stroke-width="2.5"/>
+                    <!-- Windows -->
+                    <path d="M148,62 L202,62 L202,86 L108,86 Z" fill="${windowColor}"/>
+                    <path d="M210,62 L248,62 L284,86 L210,86 Z" fill="${windowColor}"/>
+                    <!-- Wheels -->
+                    <circle cx="118" cy="125" r="21" fill="#0F172A"/>
+                    <circle cx="118" cy="125" r="11" fill="#CBD5E1"/>
+                    <circle cx="286" cy="125" r="21" fill="#0F172A"/>
+                    <circle cx="286" cy="125" r="11" fill="#CBD5E1"/>
+                    <!-- Lights -->
+                    <path d="M332,92 L347,95 L344,104 L328,102 Z" fill="#FDE047"/>
+                    <path d="M54,92 L66,91 L64,103 L53,103 Z" fill="#EF4444"/>
+                </svg>`;
+            }
+        }
+
+        // Render Car Cards into Grid
+        function renderCarListings(cars) {
+            const grid = document.getElementById('cars-grid');
+            const emptyState = document.getElementById('empty-state');
+            const counter = document.getElementById('results-counter');
+
+            if (cars.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                counter.textContent = '0 cars found matching your criteria';
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            counter.textContent = `Showing ${cars.length} verified car${cars.length === 1 ? '' : 's'} in Attock District`;
+
+            grid.innerHTML = cars.map(car => `
+                <article class="bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group">
+                    <div>
+                        <!-- Top Image / Visual Banner -->
+                        <div class="relative h-48 bg-slate-200 overflow-hidden cursor-pointer" onclick="openCarDetailModal(${car.id})">
+                            ${getCarIllustrationSVG(car)}
+                            
+                            <!-- Top Badges -->
+                            <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+                                ${car.featured ? `<span class="bg-crimson-600 text-white text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-lg shadow">Featured</span>` : ''}
+                                ${car.category === 'new' ? `<span class="bg-navy-900 text-emerald-400 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-lg shadow">Zero Meter</span>` : ''}
+                                ${car.verified ? `<span class="bg-emerald-600 text-white text-[10px] font-bold px-2.5 py-1 rounded-lg shadow flex items-center gap-1"><i class="fa-solid fa-circle-check"></i> Verified</span>` : ''}
+                            </div>
+
+                            <!-- Registration City Pill -->
+                            <div class="absolute bottom-3 left-3 bg-navy-900/85 backdrop-blur-sm text-white text-[11px] font-semibold px-2.5 py-1 rounded-lg">
+                                <i class="fa-solid fa-id-card text-emerald-400 mr-1"></i> ${car.regCity} Reg.
+                            </div>
+
+                            <!-- Model Year Pill -->
+                            <div class="absolute bottom-3 right-3 bg-white/95 text-navy-900 text-xs font-extrabold px-2.5 py-1 rounded-lg shadow-sm">
+                                ${car.year}
+                            </div>
+                        </div>
+
+                        <!-- Card Content -->
+                        <div class="p-5">
+                            <!-- Location in Attock -->
+                            <div class="flex items-center justify-between text-xs text-slate-500 mb-1.5">
+                                <span class="font-semibold text-emerald-700 flex items-center gap-1">
+                                    <i class="fa-solid fa-location-dot"></i> ${car.area}, Attock
+                                </span>
+                                <span>${car.postedAt}</span>
+                            </div>
+
+                            <!-- Title -->
+                            <h3 onclick="openCarDetailModal(${car.id})" class="text-lg font-extrabold text-navy-900 group-hover:text-emerald-700 transition cursor-pointer line-clamp-1 mb-1">
+                                ${car.title}
+                            </h3>
+
+                            <!-- Price in PKR -->
+                            <div class="text-xl font-extrabold text-emerald-600 mb-4">
+                                ${formatPKRPrice(car.priceLacs)}
+                            </div>
+
+                            <!-- Key Specs Grid -->
+                            <div class="grid grid-cols-3 gap-2 py-3 px-2 bg-slate-50 rounded-xl border border-slate-100 text-center text-xs">
+                                <div>
+                                    <div class="text-slate-400 text-[10px] uppercase font-bold">Mileage</div>
+                                    <div class="font-bold text-slate-700 mt-0.5">${car.mileage.toLocaleString()} km</div>
+                                </div>
+                                <div class="border-x border-slate-200">
+                                    <div class="text-slate-400 text-[10px] uppercase font-bold">Fuel</div>
+                                    <div class="font-bold text-slate-700 mt-0.5">${car.fuel}</div>
+                                </div>
+                                <div>
+                                    <div class="text-slate-400 text-[10px] uppercase font-bold">Gear</div>
+                                    <div class="font-bold text-slate-700 mt-0.5">${car.transmission}</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card Actions Footer -->
+                    <div class="px-5 pb-5 pt-1 flex items-center gap-2">
+                        <button onclick="openCarDetailModal(${car.id})" class="flex-1 bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold py-2.5 px-3 rounded-xl transition">
+                            View Details
+                        </button>
+                        <button onclick="quickCallSeller('${car.sellerName}', '${car.phone}', '${car.area}')" class="bg-slate-100 hover:bg-slate-200 text-navy-900 p-2.5 rounded-xl transition border border-slate-200" title="Call Seller">
+                            <i class="fa-solid fa-phone text-sm"></i>
+                        </button>
+                        <button onclick="openWhatsAppChat('${car.title}', '${car.phone}', '${car.area}')" class="bg-emerald-500 hover:bg-emerald-600 text-white p-2.5 rounded-xl transition shadow-sm" title="WhatsApp Seller">
+                            <i class="fa-brands fa-whatsapp text-base"></i>
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // Master Filter & Sort Engine
+        function applyAllFilters() {
+            const searchText = document.getElementById('hero-search-input').value.trim().toLowerCase();
+            const area = document.getElementById('filter-area').value;
+            const priceRange = document.getElementById('filter-price').value;
+            const fuel = document.getElementById('filter-fuel').value;
+            const transmission = document.getElementById('filter-transmission').value;
+            const sortBy = document.getElementById('sort-select').value;
+
+            let filtered = carListings.filter(car => {
+                // Category tab filter
+                if (activeCategory === 'new' && car.category !== 'new') return false;
+
+                // Text search (title, make, bodyType, regCity, landmark)
+                if (searchText) {
+                    const haystack = `${car.title} ${car.make} ${car.bodyType} ${car.regCity} ${car.area} ${car.landmark}`.toLowerCase();
+                    if (!haystack.includes(searchText)) return false;
+                }
+
+                // Attock Area / Tehsil filter
+                if (area !== 'All' && car.area !== area) return false;
+
+                // Price Range filter (PKR Lacs)
+                if (priceRange === 'under-15' && car.priceLacs >= 15) return false;
+                if (priceRange === '15-30' && (car.priceLacs < 15 || car.priceLacs > 30)) return false;
+                if (priceRange === '30-50' && (car.priceLacs < 30 || car.priceLacs > 50)) return false;
+                if (priceRange === '50-80' && (car.priceLacs < 50 || car.priceLacs > 80)) return false;
+                if (priceRange === 'above-80' && car.priceLacs < 80) return false;
+
+                // Fuel filter
+                if (fuel !== 'All' && car.fuel !== fuel) return false;
+
+                // Transmission filter
+                if (transmission !== 'All' && car.transmission !== transmission) return false;
+
+                return true;
+            });
+
+            // Sorting
+            if (sortBy === 'price-low') {
+                filtered.sort((a, b) => a.priceLacs - b.priceLacs);
+            } else if (sortBy === 'price-high') {
+                filtered.sort((a, b) => b.priceLacs - a.priceLacs);
+            } else if (sortBy === 'mileage-low') {
+                filtered.sort((a, b) => a.mileage - b.mileage);
+            } else if (sortBy === 'year-new') {
+                filtered.sort((a, b) => b.year - a.year);
+            } else {
+                // Newest first (highest ID / newly posted)
+                filtered.sort((a, b) => b.id - a.id);
+            }
+
+            renderCarListings(filtered);
+        }
+
+        // Sync Hero & Filter Bar Controls
+        function syncAreaFilter(val) {
+            document.getElementById('filter-area').value = val;
+            applyAllFilters();
+        }
+        function syncAreaFromBar(val) {
+            document.getElementById('hero-area-select').value = val;
+            applyAllFilters();
+        }
+        function syncPriceFilter(val) {
+            document.getElementById('filter-price').value = val;
+            applyAllFilters();
+        }
+        function syncPriceFromBar(val) {
+            document.getElementById('hero-price-select').value = val;
+            applyAllFilters();
+        }
+
+        function filterBySpecificArea(areaName) {
+            document.getElementById('hero-area-select').value = areaName;
+            document.getElementById('filter-area').value = areaName;
+            applyAllFilters();
+            scrollToListings();
+            showToast(`Filtered: ${areaName}`, `Showing cars available in ${areaName}, Attock.`);
+        }
+
+        function filterByCategory(cat) {
+            activeCategory = cat;
+            applyAllFilters();
+        }
+
+        function quickSearchTag(tag) {
+            document.getElementById('hero-search-input').value = tag;
+            applyAllFilters();
+            scrollToListings();
+        }
+
+        function resetAllFilters() {
+            activeCategory = 'all';
+            document.getElementById('hero-search-input').value = '';
+            document.getElementById('hero-area-select').value = 'All';
+            document.getElementById('filter-area').value = 'All';
+            document.getElementById('hero-price-select').value = 'all';
+            document.getElementById('filter-price').value = 'all';
+            document.getElementById('filter-fuel').value = 'All';
+            document.getElementById('filter-transmission').value = 'All';
+            document.getElementById('sort-select').value = 'newest';
+            applyAllFilters();
+        }
+
+        function scrollToListings() {
+            document.getElementById('listings-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // =====================================================================
+        // CAR DETAILS MODAL LOGIC
+        // =====================================================================
+        function openCarDetailModal(carId) {
+            const car = carListings.find(c => c.id === carId);
+            if (!car) return;
+
+            document.getElementById('modal-posted-time').textContent = `Posted ${car.postedAt}`;
+            const badge = document.getElementById('modal-verified-badge');
+            badge.style.display = car.verified ? 'inline-flex' : 'none';
+
+            const highlightsHTML = (car.highlights || []).map(h => `
+                <span class="bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-semibold px-3 py-1 rounded-full flex items-center gap-1.5">
+                    <i class="fa-solid fa-check text-emerald-600"></i> ${h}
+                </span>
+            `).join('');
+
+            document.getElementById('modal-detail-content').innerHTML = `
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+                    <!-- Left Visual & Specs -->
+                    <div class="md:col-span-7 space-y-4">
+                        <div class="h-56 rounded-2xl overflow-hidden border border-slate-200 bg-slate-100">
+                            ${getCarIllustrationSVG(car)}
+                        </div>
+
+                        <div>
+                            <div class="flex items-center gap-2 text-xs font-bold text-emerald-700 mb-1">
+                                <i class="fa-solid fa-location-dot"></i> ${car.area} (${car.landmark})
+                            </div>
+                            <h2 class="text-2xl font-extrabold text-navy-900">${car.title}</h2>
+                            <div class="text-2xl font-extrabold text-emerald-600 mt-1">${formatPKRPrice(car.priceLacs)}</div>
+                        </div>
+
+                        <!-- Detailed Specs Table -->
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200/80 text-xs">
+                            <div>
+                                <span class="text-slate-400 block">Model Year</span>
+                                <strong class="text-navy-900 text-sm">${car.year}</strong>
+                            </div>
+                            <div>
+                                <span class="text-slate-400 block">Mileage</span>
+                                <strong class="text-navy-900 text-sm">${car.mileage.toLocaleString()} km</strong>
+                            </div>
+                            <div>
+                                <span class="text-slate-400 block">Registration</span>
+                                <strong class="text-navy-900 text-sm">${car.regCity}</strong>
+                            </div>
+                            <div>
+                                <span class="text-slate-400 block">Transmission</span>
+                                <strong class="text-navy-900 text-sm">${car.transmission}</strong>
+                            </div>
+                            <div>
+                                <span class="text-slate-400 block">Fuel Type</span>
+                                <strong class="text-navy-900 text-sm">${car.fuel}</strong>
+                            </div>
+                            <div>
+                                <span class="text-slate-400 block">Color</span>
+                                <strong class="text-navy-900 text-sm">${car.color}</strong>
+                            </div>
+                        </div>
+
+                        <!-- Highlights -->
+                        <div>
+                            <h4 class="text-xs font-bold uppercase text-slate-400 mb-2">Inspection & Condition Highlights</h4>
+                            <div class="flex flex-wrap gap-2">
+                                ${highlightsHTML}
+                            </div>
+                        </div>
+
+                        <!-- Seller Comments -->
+                        <div>
+                            <h4 class="text-xs font-bold uppercase text-slate-400 mb-1.5">Seller Description</h4>
+                            <p class="text-sm text-slate-600 leading-relaxed bg-slate-50 p-3.5 rounded-xl border border-slate-100">
+                                ${car.description}
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Right Seller Card & Meetup Scheduler -->
+                    <div class="md:col-span-5 space-y-4">
+                        <div class="bg-navy-900 text-white rounded-2xl p-5 shadow-lg">
+                            <div class="text-xs uppercase tracking-wider text-emerald-400 font-bold mb-2">Seller Information</div>
+                            <div class="flex items-center gap-3 mb-4">
+                                <div class="w-12 h-12 rounded-full bg-emerald-600 flex items-center justify-center text-lg font-extrabold">
+                                    ${car.sellerName.charAt(0)}
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-base">${car.sellerName}</h4>
+                                    <p class="text-xs text-slate-400">${car.sellerType} • ${car.area}</p>
+                                </div>
+                            </div>
+
+                            <!-- Reveal Phone Box -->
+                            <div id="revealed-phone-box" class="bg-navy-800 border border-slate-700 rounded-xl p-3 text-center mb-3">
+                                <span class="text-xs text-slate-400 block mb-0.5">Direct Contact Number</span>
+                                <span id="phone-number-text" class="text-lg font-extrabold tracking-wider text-white">${car.phone.slice(0, 5)}XXXXXX</span>
+                            </div>
+
+                            <div class="space-y-2.5">
+                                <button onclick="revealFullNumber('${car.phone}')" class="w-full bg-crimson-600 hover:bg-crimson-700 text-white font-bold py-3 rounded-xl text-sm transition flex items-center justify-center gap-2">
+                                    <i class="fa-solid fa-phone-volume"></i> Show Full Phone Number
+                                </button>
+                                <button onclick="openWhatsAppChat('${car.title}', '${car.phone}', '${car.area}')" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl text-sm transition flex items-center justify-center gap-2">
+                                    <i class="fa-brands fa-whatsapp text-lg"></i> Chat on WhatsApp
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Schedule Inspection Meetup in Attock -->
+                        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+                            <h4 class="text-xs font-extrabold uppercase text-navy-900 mb-2 flex items-center gap-1.5">
+                                <i class="fa-solid fa-calendar-check text-emerald-600"></i> Request Inspection Meetup
+                            </h4>
+                            <p class="text-xs text-slate-500 mb-3">Choose a safe public spot in Attock to inspect this car:</p>
+                            <select id="meetup-spot" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold mb-2.5">
+                                <option value="Attock Cantt Commercial Market">Attock Cantt Commercial Market</option>
+                                <option value="Kamra GT Road Main Chowk">Kamra GT Road Main Chowk</option>
+                                <option value="Fawara Chowk Attock City">Fawara Chowk, Attock City</option>
+                                <option value="Hassan Abdal Interchange Rest Area">Hassan Abdal GT Road</option>
+                                <option value="Hazro Hattian Chowk">Hazro Hattian Chowk</option>
+                            </select>
+                            <button onclick="sendMeetupRequest('${car.sellerName}', '${car.title}')" class="w-full bg-navy-900 hover:bg-navy-800 text-white font-bold py-2.5 rounded-xl text-xs transition">
+                                Send Inspection Request
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('car-detail-modal').classList.remove('hidden');
+        }
+
+        function closeCarDetailModal() {
+            document.getElementById('car-detail-modal').classList.add('hidden');
+        }
+
+        function revealFullNumber(phone) {
+            const el = document.getElementById('phone-number-text');
+            if (el) {
+                el.textContent = phone;
+                el.classList.add('text-emerald-400');
+            }
+            // Copy to clipboard safely using execCommand fallback
+            const tempInput = document.createElement('input');
+            tempInput.value = phone;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            showToast('Number Revealed & Copied', `Call seller directly at ${phone}`);
+        }
+
+        function quickCallSeller(seller, phone, area) {
+            showToast(`Seller: ${seller} (${area})`, `Direct Mobile: ${phone}`);
+        }
+
+        function openWhatsAppChat(carTitle, phone, area) {
+            const cleanPhone = phone.replace(/[^0-9]/g, '').replace(/^0/, '92');
+            const text = encodeURIComponent(`Assalam-o-Alaikum! I saw your "${carTitle}" listed in ${area} on AttockWheels. Is it still available?`);
+            window.open(`https://wa.me/${cleanPhone}?text=${text}`, '_blank');
+        }
+
+        function sendMeetupRequest(seller, carTitle) {
+            const spot = document.getElementById('meetup-spot').value;
+            showToast('Inspection Request Sent!', `Proposed meetup with ${seller} at ${spot} for ${carTitle}.`);
+        }
+
+        // =====================================================================
+        // POST AN AD MODAL & LIVE LISTING ADDITION
+        // =====================================================================
+        function openPostAdModal() {
+            document.getElementById('post-ad-modal').classList.remove('hidden');
+        }
+
+        function closePostAdModal() {
+            document.getElementById('post-ad-modal').classList.add('hidden');
+        }
+
+        function handlePostAdSubmit(event) {
+            event.preventDefault();
+
+            const title = document.getElementById('ad-title').value.trim();
+            const year = parseInt(document.getElementById('ad-year').value, 10);
+            const priceLacs = parseFloat(document.getElementById('ad-price').value);
+            const mileage = parseInt(document.getElementById('ad-mileage').value, 10);
+            const regCity = document.getElementById('ad-reg').value;
+            const area = document.getElementById('ad-area').value;
+            const transmission = document.getElementById('ad-transmission').value;
+            const fuel = document.getElementById('ad-fuel').value;
+            const color = document.getElementById('ad-color').value;
+            const sellerName = document.getElementById('ad-seller').value.trim();
+            const phone = document.getElementById('ad-phone').value.trim();
+            const description = document.getElementById('ad-description').value.trim();
+
+            const colorMap = {
+                'Super White': '#F8FAFC',
+                'Silver Metallic': '#CBD5E1',
+                'Attitude Black': '#1E293B',
+                'Gun Metallic': '#475569',
+                'Pearl Red': '#B91C1C'
+            };
+
+            const lowerTitle = title.toLowerCase();
+            let bodyType = 'Sedan';
+            if (lowerTitle.includes('alto') || lowerTitle.includes('mehran') || lowerTitle.includes('cultus') || lowerTitle.includes('wagon') || lowerTitle.includes('vitz') || lowerTitle.includes('mira')) {
+                bodyType = 'Hatchback';
+            } else if (lowerTitle.includes('sportage') || lowerTitle.includes('tucson') || lowerTitle.includes('revo') || lowerTitle.includes('fortuner') || lowerTitle.includes('prado') || lowerTitle.includes('vezel') || lowerTitle.includes('br-v')) {
+                bodyType = 'SUV';
+            }
+
+            const newCar = {
+                id: Date.now(),
+                title: title,
+                make: title.split(' ')[0],
+                category: mileage <= 1500 && regCity === 'Unregistered' ? 'new' : 'used',
+                bodyType: bodyType,
+                year: year,
+                priceLacs: priceLacs,
+                mileage: mileage,
+                fuel: fuel,
+                transmission: transmission,
+                regCity: regCity,
+                area: area,
+                landmark: `${area} Main Road`,
+                color: color,
+                engine: "Verified Engine",
+                sellerName: sellerName,
+                sellerType: "Individual Owner",
+                phone: phone,
+                verified: true,
+                featured: true,
+                postedAt: "Just now",
+                carColorHex: colorMap[color] || '#CBD5E1',
+                highlights: ["Newly Listed in Attock", `${regCity} Registered`, "Direct Owner Deal"],
+                description: description
+            };
+
+            // Add to top of listings
+            carListings.unshift(newCar);
+
+            // Reset form & filters so user sees their new ad immediately
+            document.getElementById('post-ad-form').reset();
+            closePostAdModal();
+            resetAllFilters();
+            scrollToListings();
+
+            showToast('Ad Published Live!', `${title} is now live in ${area}, Attock.`);
+        }
+
+        // =====================================================================
+        // PKR INSTALLMENT CALCULATOR
+        // =====================================================================
+        function calculateInstallment() {
+            const priceLacs = parseFloat(document.getElementById('calc-price').value);
+            const downPercent = parseInt(document.getElementById('calc-down').value, 10);
+            const years = parseInt(document.getElementById('calc-tenure').value, 10);
+            const annualRate = parseFloat(document.getElementById('calc-rate').value);
+
+            const downLacs = (priceLacs * downPercent) / 100;
+            const financedLacs = priceLacs - downLacs;
+            const principalPKR = financedLacs * 100000;
+
+            const monthlyRate = (annualRate / 100) / 12;
+            const months = years * 12;
+
+            const monthlyPKR = (principalPKR * monthlyRate) / (1 - Math.pow(1 + monthlyRate, -months));
+
+            document.getElementById('calc-price-display').textContent = `${priceLacs.toFixed(1)} Lacs`;
+            document.getElementById('calc-down-display').textContent = `${downPercent}% (${downLacs.toFixed(1)} Lacs)`;
+            document.getElementById('calc-financed-display').textContent = `${financedLacs.toFixed(1)} Lacs`;
+            document.getElementById('calc-monthly-result').textContent = `PKR ${Math.round(monthlyPKR).toLocaleString()} / mo`;
+        }
+
+        function openValuationModal() {
+            document.getElementById('calculator-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // =====================================================================
+        // TOAST NOTIFICATION HELPER
+        // =====================================================================
+        let toastTimeout;
+        function showToast(title, message) {
+            const box = document.getElementById('toast-box');
+            document.getElementById('toast-title').textContent = title;
+            document.getElementById('toast-message').textContent = message;
+
+            box.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                box.classList.add('translate-y-24', 'opacity-0');
+            }, 4000);
+        }
+
+        // Close modals on backdrop click
+        window.addEventListener('click', (e) => {
+            const detailModal = document.getElementById('car-detail-modal');
+            const postModal = document.getElementById('post-ad-modal');
+            if (e.target === detailModal) closeCarDetailModal();
+            if (e.target === postModal) closePostAdModal();
+        });
+
+        // Initialize Page
+        window.onload = function () {
+            applyAllFilters();
+            calculateInstallment();
+        };
+    </script>
+</body>
+</html>
